@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escolas - Radar Escolar</title>
+
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background:#f4f7fb;
+            margin:20px;
+        }
+
+        h1{
+            color:#0d6efd;
+            text-align:center;
+        }
+
+        h2{
+            color:#0d6efd;
+        }
+
+        .pesquisa{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input[type=text]{
+            width:350px;
+            padding:10px;
+            border-radius:6px;
+            border:1px solid #999;
+            font-size:16px;
+        }
+
+        button{
+            padding:10px 18px;
+            background:#0d6efd;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#084db8;
+        }
+
+        iframe{
+            width:100%;
+            height:450px;
+            border:3px solid #0d6efd;
+            border-radius:10px;
+        }
+
+        ol{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        li{
+            margin-bottom:20px;
+        }
+
+        footer{
+            margin-top:30px;
+            text-align:center;
+            color:#666;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>Radar Escolar - Ribeirão das Neves</h1>
+
+<p style="text-align:center;">
+Encontre a escola mais próxima de você.
+</p>
+
+<hr>
+
+<h2>Pesquisar Escola ou Bairro</h2>
+
+<div class="pesquisa">
+
+<input
+type="text"
+id="pesquisa"
+placeholder="Ex: Nova União, Veneza, Sevilha I">
+
+<button onclick="buscarLocal()">
+Pesquisar
+</button>
+
+</div>
+
+<h2>Mapa</h2>
+
+<iframe
+id="mapa"
+src="https://maps.google.com/maps?q=Ribeirão%20das%20Neves%20MG&output=embed">
+</iframe>
+
+<br><br>
+
+<h2>Escolas Cadastradas</h2>
+
+<ol>
+
+<li>
+<b>Escola Municipal Carlinda Ritta da Silva</b><br>
+📍 Av. Ester Nogueira de Souza, 188 - Nova União<br>
+☎ (31) 3624-5115
+</li>
+
+<li>
+<b>Escola Municipal João Wesley</b><br>
+📍 Rua Conselheiro Pena, 98 - Sevilha II<br>
+☎ (31) 3627-2159
+</li>
+
+<li>
+<b>Escola Municipal Jair Amâncio</b><br>
+📍 Av. das Palmeiras, 240 - Vale das Acácias<br>
+☎ (31) 3624-8344
+</li>
+
+<li>
+<b>Escola Municipal Maria da Cruz Resende</b><br>
+📍 Rua Maria Adelaide, 496 - Veneza<br>
+☎ (31) 3625-2070
+</li>
+
+<li>
+<b>Escola Municipal Luiza Augusta Guimarães</b><br>
+📍 Rua Elvis Presley, 76 - Cidade Neviana<br>
+☎ (31) 3624-7955
+</li>
+
+<li>
+<b>Escola Municipal Manuel de Paula Araújo</b><br>
+📍 Rua Marechal Floriano Peixoto - Rosana<br>
+☎ (31) 3627-7290
+</li>
+
+<li>
+<b>Escola Municipal Elisa da Silva Santos</b><br>
+📍 Rua Malva, 53 - Rosaneves<br>
+☎ (31) 3627-1702
+</li>
+
+<li>
+<b>Escola Municipal Deraldo José de Sousa</b><br>
+📍 Rua Mangueira, 135 - Botafogo (Justinópolis)<br>
+☎ (31) 3638-5769
+</li>
+
+<li>
+<b>Escola Municipal Maria Vieira Barbosa</b><br>
+📍 Rua Seicídio Jorge Ricardo, 86 - Santa Paula<br>
+☎ (31) 3627-7018
+</li>
+
+<li>
+<b>Escola Municipal José Antônio Pessoa</b><br>
+📍 Rua Maria das Neves Figueiredo Carlos, 280 - Sevilha I<br>
+☎ (31) 3625-4081
+</li>
+
+</ol>
+
+<footer>
+Radar Escolar © 2026
+</footer>
+
+<script>
+
+function buscarLocal(){
+
+let pesquisa = document.getElementById("pesquisa").value;
+
+if(pesquisa==""){
+alert("Digite um bairro ou nome da escola.");
+return;
+}
+
+document.getElementById("mapa").src =
+"https://maps.google.com/maps?q="
++ encodeURIComponent(pesquisa + ", Ribeirão das Neves MG")
++ "&output=embed";
+
+}
+
+</script>
+
+</body>
+
+</html>
